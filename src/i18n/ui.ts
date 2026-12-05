@@ -198,15 +198,15 @@ export const ui = {
   <tbody>\
     <tr>\
       <th scope='row'>1-3 persone</th>\
-      <td>€ 130 a persona</td>\
+      <td>€ 150 a persona</td>\
     </tr>\
     <tr>\
       <th scope='row'>4-6 persone</th>\
-      <td>€ 125 a persona</td>\
+      <td>€ 145 a persona</td>\
     </tr>\
     <tr>\
       <th scope='row'>7+ persone</th>\
-      <td>€ 120 a persona</td>\
+      <td>€ 140 a persona</td>\
     </tr>\
   </tbody>\
 </table>\
@@ -215,15 +215,15 @@ export const ui = {
   <tbody>\
     <tr>\
       <th scope='row'>1-3 persone</th>\
-      <td>€ 140 a persona</td>\
+      <td>€ 160 a persona</td>\
     </tr>\
     <tr>\
       <th scope='row'>4-6 persone</th>\
-      <td>€ 135 a persona</td>\
+      <td>€ 155 a persona</td>\
     </tr>\
     <tr>\
       <th scope='row'>7+ persone</th>\
-      <td>€ 130 a persona</td>\
+      <td>€ 150 a persona</td>\
     </tr>\
   </tbody>\
 </table>\
