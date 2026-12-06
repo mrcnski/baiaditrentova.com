@@ -10,7 +10,7 @@ jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 2
 
@@ -19,17 +19,17 @@ jobs:
         run: echo "AI review did not complete. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > ai_review.txt
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.13'
 
       - name: Install dependencies
-        run: pip install 'openai>=3.65,<4'
+        run: pip install 'anthropic>=1,<2'
 
       - name: Run AI review on commit diff
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
         run: |
           DIFF=$(git diff HEAD^1 HEAD)
           export DIFF
@@ -38,7 +38,7 @@ jobs:
       - name: Send email
         # Send even when an earlier step failed, so failures aren't silent.
         if: always()
-        uses: dawidd6/action-send-mail@v5
+        uses: dawidd6/action-send-mail@v24
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
           server_port: ${{ secrets.SMTP_PORT }}
