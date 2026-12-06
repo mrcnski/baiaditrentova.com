@@ -10,34 +10,41 @@ jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 2
 
+      - name: Write fallback email body
+        # Overwritten by the review script; used if a later step fails first.
+        run: echo "AI review did not complete. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > ai_review.txt
+
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v6
         with:
-          python-version: '3.x'
+          python-version: '3.13'
 
       - name: Install dependencies
-        run: pip install openai
+        run: pip install 'openai>=3.65,<4'
 
       - name: Run AI review on commit diff
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
         run: |
           DIFF=$(git diff HEAD^1 HEAD)
           export DIFF
           python3 scripts/ai_review.py
 
       - name: Send email
+        # Send even when an earlier step failed, so failures aren't silent.
+        if: always()
         uses: dawidd6/action-send-mail@v5
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
           server_port: ${{ secrets.SMTP_PORT }}
           username: ${{ secrets.SMTP_USER }}
           password: ${{ secrets.SMTP_PASSWORD }}
-          subject: AI Review - Commit to ${{ github.repository }}
+          subject: ${{ job.status == 'success' && 'AI Review' || 'AI Review FAILED' }} - Commit to ${{ github.repository }}
           to: ${{ secrets.MAIL_TO }}
           from: "GitHub Bot <${{ secrets.SMTP_USER }}>"
           html_body: file://ai_review.txt
