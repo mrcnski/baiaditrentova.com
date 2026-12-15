@@ -46,6 +46,7 @@ jobs:
           password: ${{ secrets.SMTP_PASSWORD }}
           subject: ${{ job.status == 'success' && 'AI Review' || 'AI Review FAILED' }} - Commit to ${{ github.repository }}
           to: ${{ secrets.MAIL_TO }}
+          cc: ${{ secrets.MAIL_CC }}
           from: "GitHub Bot <${{ secrets.SMTP_USER }}>"
           html_body: file://ai_review.txt
           # Optional converting Markdown to HTML (set content_type to text/html too):
